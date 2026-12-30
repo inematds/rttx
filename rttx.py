@@ -193,7 +193,7 @@ def fila(nome):
     if not rev.exists() or (p / 'montagem/revisao.sha').read_text() != sha(out): falha('este arquivo ainda não foi revisado')
     if not re.match(r'\W*APROVADO', rev.read_text()) and not (p / 'RESSALVA.txt').exists(): falha('revisor reprovou e não há RESSALVA.txt')
     con = sqlite3.connect(f'file:{PJ}/yt-pub-x3/data/x3.db?mode=ro', uri=True)
-    if con.execute('SELECT 1 FROM itens WHERE canal=? AND titulo=?', (canal, pub['titulo'])).fetchone(): falha('já existe vídeo com este título no canal; use outro')
+    if con.execute("SELECT 1 FROM itens i JOIN entregas e ON e.item_id=i.id WHERE i.canal=? AND i.titulo=? AND e.status<>'ignorado'", (canal, pub['titulo'])).fetchone(): falha('já existe vídeo com este título no canal; use outro')
     r = sp.run(['./yt-pub-x3', 'enviar-arquivo', str(out), '--canal', canal, '--titulo', pub['titulo'], '--descricao', pub['descricao'], '--tags', pub.get('tags', 'inteligência artificial,INEMA,Nei Maldaner'), '--origem', f'rttx/{p.name}-{canal}'], cwd=PJ / 'yt-pub-x3', capture_output=True, text=True)
     print((r.stdout + r.stderr).strip())
     if 'na fila: item' not in r.stdout: falha('o x3 não confirmou')

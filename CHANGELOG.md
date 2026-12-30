@@ -1,5 +1,12 @@
 # Mudanças
 
+## v0.2.0 — 30/12/2026
+- Fio branco de 22 px entre o Nei e a cena.
+- Cena inteira logo abaixo do fio (antes ampliada até o pé): o rosto fica acima da manchete; manchetes de duas linhas sobre rosto viraram uma.
+- Manchete sobe de 1645 para 1530 px: nenhum texto nos 20% de baixo da tela.
+- Pedido de cena nova: rosto mais alto e escuro da metade para baixo, para a manchete não cobrir ninguém.
+- `fila` aceita o mesmo título quando a versão antiga foi tirada da fila.
+
 ## v0.1.0 — 30/12/2026
 - Projeto criado a partir do `monta.py` de `output/reels-nei-em-cima`: cada vídeo virou uma ficha.
 - Abertura tipo thumb: tela cheia, um gancho desenhado na arte, o Nei no primeiro quadro.

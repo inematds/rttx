@@ -6,7 +6,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
 NY, NH = 330, 710; PY = NY + NH; PH = H - PY          # Nei 330–1040, imagem 1040–1920
-BASE_TX = 1645                                        # manchete acaba acima dos botões do app
+BASE_TX = 1530                                        # nenhum texto abaixo disto: o app cobre os 20% de baixo (inema-design/video/style.md)
+FIO = 22                                              # fio branco que divide o Nei da cena
+IH = 720                                              # a cena 3:2 inteira, colada no fio: rosto acima da manchete; embaixo some no preto
 LEG, LEG_Y, LEG_W = 86, PY - 58, 940                  # legenda D55 (inema-design/video/legenda.md)
 AB_NH, AB_FADE, AB_ARTE = 800, 230, 300               # abertura: Nei 0–800 dissolvendo na arte, que começa em 300
 AB_MIN, AB_MAX = 3.0, 5.5                             # a capa fica até o fim da 1ª frase, nunca menos de 3 s (D17, D30)
@@ -38,11 +40,15 @@ class Montagem:
         self.G = [(c['img'], self.em(c['de'])) for c in ficha['cenas']]
         self.F = [self.G[i + 1][1] if i + 1 < len(self.G) else self.dur for i in range(len(self.G))]
         self.X = [(self.em(m['de']), self.em(m.get('ate')), self._bloco(m['linhas'])) for m in ficha['manchetes']]
-        g = Image.new('L', (1, PH)); g.putdata([int(150 * min(1, max(0, (y - PH * .45) / (PH * .4)))) for y in range(PH)])
+        g = Image.new('L', (1, PH)); g.putdata([int(150 * min(1, max(0, (y - PH * .3) / (PH * .4)))) for y in range(PH)])
         self.sombra = Image.merge('RGBA', [Image.new('L', (W, PH), 0)] * 3 + [g.resize((W, PH))])
+        fio = Image.new('RGBA', (W, PH), (0, 0, 0, 0)); d = ImageDraw.Draw(fio); d.rectangle((0, 0, W, FIO - 1), fill=(255, 255, 255, 255))
+        for k in range(40): d.line((0, FIO + k, W, FIO + k), fill=(0, 0, 0, int(170 * (1 - k / 40) ** 1.5)))
+        self.fio = fio
+        g = Image.new('L', (1, IH)); g.putdata([min(255, (IH - y) * 255 // 170) for y in range(IH)]); self.some = g.resize((W, IH))
         self.B = {}
         for k, _ in self.G:
-            i = Image.open(self.p / f'media/{k}.png').convert('RGB'); r = max(W / i.width, PH / i.height) * 1.06
+            i = Image.open(self.p / f'media/{k}.png').convert('RGB'); r = max(W / i.width, IH / i.height) * 1.06
             self.B[k] = i.resize((round(i.width * r), round(i.height * r)), Image.LANCZOS)
         self.T = self._fim_abertura() if abertura and ficha.get('abertura') else 0
         self._fundo(); self._legenda()
@@ -101,8 +107,9 @@ class Montagem:
 
     def _quadro(self, i, t):
         k, a = self.G[i]; b = self.B[k]; z = 1 + .05 * min(1, max(0, (t - a) / max(self.F[i] + .4 - a, 1)))   # 5% na cena toda, um sentido só
-        cw, ch = W * 1.05 / z, PH * 1.05 / z
-        return b.transform((W, PH), Image.AFFINE, (cw / W, 0, (b.width - cw) / 2, 0, ch / PH, (b.height - ch) * .4), Image.BICUBIC)
+        cw, ch = W * 1.05 / z, IH * 1.05 / z
+        q = b.transform((W, IH), Image.AFFINE, (cw / W, 0, (b.width - cw) / 2, 0, ch / IH, (b.height - ch) * .4), Image.BICUBIC)
+        s = Image.new('RGB', (W, PH), PRETO); s.paste(q, (0, FIO), self.some); return s
 
     def painel(self, t):
         G = self.G; i = max(j for j, (k, a) in enumerate(G) if t >= a or j == 0); q = self._quadro(i, t)
@@ -113,7 +120,7 @@ class Montagem:
             if l < 1:
                 r_, g_, b_, al = p.split(); p = Image.merge('RGBA', (r_, g_, b_, al.point(lambda x: int(x * l))))
             q = Image.alpha_composite(q, p)
-        return q.convert('RGB')
+        return Image.alpha_composite(q, self.fio).convert('RGB')
 
     def _legenda(self):
         tx, tm = self.tx, self.tm; pal = []; k = 0

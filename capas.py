@@ -28,7 +28,7 @@ Fotografia de cinema real: pele com poros, luz motivada pela cena, expressão fl
 CENA = """Use a ferramenta de geração de imagem (image_gen) para criar UMA imagem horizontal 3:2 (1536x1024).
 Estilo: quadro de longa-metragem premiado, fotografado por um grande diretor de fotografia, no nível de um comercial de cinema. Câmera de cinema full frame, lente 35 a 85 mm, pouca profundidade de campo, três planos de profundidade (algo na frente, o herói, o fundo). Lugar real, com objetos e marcas de uso; luz motivada pela própria cena, contraste alto, sombras com detalhe, cor de cinema com um frio e um quente. Pele com poros e imperfeições; roupa amassada de verdade.
 Atuação: flagrante de um momento de verdade, emoção no rosto. Ninguém posa, ninguém sorri para a câmera. Nada de cara de banco de imagem, montagem recortada, fundo liso de estúdio, brilho de plástico ou aparência de CGI.
-Composição: um assunto grande e claro, entendido em 1 segundo na tela de um celular. Assunto e rostos nos 60% centrais da largura e na metade de cima da altura, com folga acima da cabeça; o terço de baixo é escuro e simples, porque ali entra uma manchete.
+Composição: um assunto grande e claro, entendido em 1 segundo na tela de um celular. Assunto e rostos nos 60% centrais da largura; rostos inteiros nos 40% de cima da altura, com uma folga pequena acima da cabeça; da metade para baixo é escuro e simples, sem rosto nem mão importante, porque ali entra uma manchete grande.
 Proibido: qualquer texto, letra, número, placa legível, logotipo, marca ou marca d'água; holograma, cérebro digital, circuito; pessoa famosa.
 {ref}Salve o arquivo final exatamente como ./arte.png neste diretório e responda só 'ok'.
 
