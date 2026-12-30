@@ -1,6 +1,6 @@
 # Playbook: de la carpeta vacía al video terminado
 
-**[Português](PLAYBOOK.md) · [English](PLAYBOOK.en.md) · [Español](PLAYBOOK.es.md)** · [README](README.md) · [Guia](https://inematds.github.io/rttx/guia/)
+**[Português](PLAYBOOK.md) · [English](PLAYBOOK.en.md) · [Español](PLAYBOOK.es.md)** · [README](README.es.md) · [Guía](https://inematds.github.io/rttx/guia/es/)
 
 ## 1. Qué vas a construir
 
@@ -55,7 +55,7 @@ abertura:
   cena: "Un solo tema, enorme, con emoción extrema."
 titulo:
 - [¿YA TE HAN, 80, branco]
-- ["¿ASALTADO?", 150, amarelo]
+- ["ASALTADO?", 150, amarelo]
 - [LA IA YA AVISÓ, 58, branco]
 cenas:
 - {de: "", img: cena1, cena: "Lugar real, luz de la escena, una emoción."}

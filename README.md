@@ -109,6 +109,15 @@ git clone https://github.com/inematds/rttx.git && cd rttx
 | `skill/` | a skill `/rttx` |
 | `videos/` | um por pasta; fica só nesta máquina |
 
+## Medido
+
+Montagem (`time ./rttx.py montar <nome>`), em 30/12/2026, com imagens, avatar e tempo das palavras prontos:
+
+| Vídeo | Duração | Tempo de montagem |
+|---|---|---|
+| apavorado | 58,93 s | 41,8 s |
+| gartner, numa cópia limpa do repositório | 58,03 s | 48,3 s |
+
 ## Licença
 
 MIT. Projeto do [INEMA.CLUB](https://inema.club).

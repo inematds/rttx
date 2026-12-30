@@ -1,6 +1,6 @@
 # Playbook: from empty folder to finished video
 
-**[Português](PLAYBOOK.md) · [English](PLAYBOOK.en.md) · [Español](PLAYBOOK.es.md)** · [README](README.md) · [Guia](https://inematds.github.io/rttx/guia/)
+**[Português](PLAYBOOK.md) · [English](PLAYBOOK.en.md) · [Español](PLAYBOOK.es.md)** · [README](README.en.md) · [Guide](https://inematds.github.io/rttx/guia/en/)
 
 ## 1. What you are going to build
 
@@ -73,7 +73,7 @@ Check: `./rttx.py novo teste` → path to `videos/teste`.
 
 Prompt:
 
-> Write the function `problemas(pasta, ficha)`. It returns a list of sentences, one per error: number written in digits in the speech, hook with more than 5 words or 24 letters, scene without a headline, scene with more than 26 words, excerpt that does not appear exactly once in the speech, description without a source when the speech quotes someone. An empty list means the spec sheet is correct.
+> Write the function `problemas(pasta, ficha)`. It returns a list of sentences, one per error: number written in digits in the speech, hook with more than 5 words or 24 letters, scene without a headline, scene with more than 26 words, excerpt that does not appear exactly once in the speech, description without a source when the script mentions someone. An empty list means the spec sheet is correct.
 
 Check: `./rttx.py checar teste` with the blank template → `Falhou: ficha com problema` (Failed: spec sheet has a problem) and the list.
 
@@ -115,7 +115,7 @@ Check: `videos/<nome>/montagem/folha.png` shows one frame per scene. See whether
 
 Check: `medidas certas` (measurements correct) and `APROVADO` (APPROVED).
 
-### Step 8. Close the door on publishing
+### Step 8. Require written approval before publishing
 
 🧠 you · Watch it. If you liked it, write your authorization in `videos/<nome>/PUBLICAR.txt`. Then, `./rttx.py fila <nome>`.
 
