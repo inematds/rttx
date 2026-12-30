@@ -5,3 +5,5 @@ CONTINUAR*
 ia-execucoes.jsonl
 __pycache__/
 *.log
+producao/estado.json*
+producao/__pycache__/

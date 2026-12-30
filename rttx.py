@@ -5,6 +5,7 @@
   rttx.py checar <nome>          confere fala, gancho, manchetes e texto de publicação (não gasta nada)
   rttx.py imagens <nome> [img…]  gera a abertura e as cenas que faltam (Codex, assinatura)
   rttx.py avatar <nome> [--de mp4]  envia a fala ao estúdio HeyGen uma vez e baixa; --de reaproveita um avatar pronto
+  rttx.py avatar-enviar <nome> · avatar-conferir <nome>   as duas metades do avatar, para a produção do bot
   rttx.py montar <nome> [--sem-abertura]  monta entrega/<nome>.mp4 e a folha de quadros
   rttx.py revisar <nome>         medidas do arquivo + revisor independente
   rttx.py enviar <nome>          manda ao v3 para o Nei ver (uma vez por versão do arquivo)
@@ -119,21 +120,37 @@ def imagens(nome, so=()):
 
 
 # ---------- avatar ----------
+def avatar_enviar(nome):
+    """um envio ao estúdio, nunca repetido; devolve na hora com avatar/video_id.txt gravado"""
+    p, f = abre(nome); av = p / 'avatar'; log = av / 'envio.log'; vid = av / 'video_id.txt'
+    if (av / 'avatar.mp4').exists() or vid.exists(): return
+    checar(nome)
+    if log.exists(): falha('já houve um envio ao estúdio sem id (avatar/envio.log). Confira no HeyGen antes; nunca reenviar às cegas')
+    ok = av / 'APROVADO_HEYGEN'
+    if not ok.exists(): ok.write_text('Regra do Nei de 12/11/2026: criar avatar pelo estúdio (assinatura) não precisa de permissão.\n')
+    shutil.copy(p / 'fala.txt', av / 'fala-enviada.txt')
+    with open(log, 'w') as lg: sp.run(['node', 'engine/heygen-studio.mjs', '--titulo', f'RTTX-{p.name}', '--fala-arquivo', str(av / 'fala-enviada.txt'), '--perfil', str(H / '.cache/inemaccbot/perfil-heygen'), '--template', 'TEMPLATE-AVATAR16'], cwd=PJ / 'explicavideos', env={**ENV, 'DISPLAY': ':99'}, stdout=lg, stderr=sp.STDOUT, timeout=12000)
+    t = log.read_text(); m = re.search(r'create-v4/([0-9a-f]{32})', t)
+    if 'ERRO: COTA_DIARIA' in t:                       # o HeyGen recusou o Gerar: nada foi enviado, pode tentar depois
+        log.rename(av / f'envio-cota-{int(log.stat().st_mtime)}.log'); falha('COTA_DIARIA: o estúdio está sem cota; nada foi enviado')
+    if not m or 'ERRO:' in t: falha('o estúdio não confirmou o envio (avatar/envio.log)')
+    vid.write_text(m[1])
+
+
+def avatar_baixar(nome, minutos=290):
+    """espera até `minutos` e baixa; True quando o avatar está na pasta"""
+    p, _ = abre(nome); av = p / 'avatar'; mp4 = av / 'avatar.mp4'
+    if mp4.exists(): return True
+    r = sp.run(['node', 'engine/heygen-estudio-baixar.mjs', '--id', (av / 'video_id.txt').read_text().strip(), '--saida', str(mp4), '--minutos', str(minutos), '--intervalo', '60'], cwd=PJ / 'explicavideos', env={**ENV, 'DISPLAY': ':99'}, capture_output=True, text=True)
+    (av / 'baixar.log').write_text(r.stdout + r.stderr); return mp4.exists()
+
+
 def avatar(nome, de=None):
-    p, f = abre(nome); av = p / 'avatar'; mp4 = av / 'avatar.mp4'; log = av / 'envio.log'; vid = av / 'video_id.txt'
+    p, f = abre(nome); av = p / 'avatar'; mp4 = av / 'avatar.mp4'
     if mp4.exists(): print('avatar já existe'); return
     if de: shutil.copy(de, mp4); (av / 'ORIGEM.txt').write_text(f'Reaproveitado de {de} (nenhum envio novo ao HeyGen).\n'); return
-    checar(nome); ev = PJ / 'explicavideos'; env = {**ENV, 'DISPLAY': ':99'}
-    if not vid.exists():
-        if log.exists(): falha('já houve um envio ao estúdio sem id (avatar/envio.log). Confira no HeyGen antes; nunca reenviar às cegas')
-        (av / 'APROVADO_HEYGEN').write_text('Regra do Nei de 12/11/2026: criar avatar pelo estúdio (assinatura) não precisa de permissão.\n')
-        shutil.copy(p / 'fala.txt', av / 'fala-enviada.txt')
-        with open(log, 'w') as lg: sp.run(['node', 'engine/heygen-studio.mjs', '--titulo', f'RTTX-{p.name}', '--fala-arquivo', str(av / 'fala-enviada.txt'), '--perfil', str(H / '.cache/inemaccbot/perfil-heygen'), '--template', 'TEMPLATE-AVATAR16'], cwd=ev, env=env, stdout=lg, stderr=sp.STDOUT, timeout=12000)
-        m = re.search(r'create-v4/([0-9a-f]{32})', log.read_text())
-        if not m or 'ERRO:' in log.read_text() or 'COTA_DIARIA' in log.read_text(): falha('o estúdio não confirmou o envio (avatar/envio.log)')
-        vid.write_text(m[1])
-    r = sp.run(['node', 'engine/heygen-estudio-baixar.mjs', '--id', vid.read_text().strip(), '--saida', str(mp4), '--minutos', '290', '--intervalo', '60'], cwd=ev, env=env, capture_output=True, text=True)
-    if not mp4.exists(): falha('avatar não baixou: ' + (r.stdout + r.stderr)[-300:])
+    avatar_enviar(nome)
+    if not avatar_baixar(nome): falha('avatar não baixou: ' + (av / 'baixar.log').read_text()[-300:])
 
 
 def tempos(p):
@@ -212,6 +229,8 @@ def main(a):
     de = a[a.index('--de') + 1] if '--de' in a else None; c, n = a[0], a[1]
     if c == 'imagens': imagens(n, a[2:])
     elif c in ('avatar', 'fazer'): globals()[c](n, de)
+    elif c == 'avatar-enviar': avatar_enviar(n); print('enviado')
+    elif c == 'avatar-conferir': print('pronto' if avatar_baixar(n, 2) else 'esperando')
     elif c == 'montar': montar(n, '--sem-abertura' not in a)
     elif c in ('novo', 'checar', 'revisar', 'enviar', 'fila'): globals()[c](n)
     else: sys.exit(__doc__)

@@ -62,6 +62,16 @@ Atalho dos passos 3 a 7: `./rttx.py fazer <nome>`.
 
 Espera longa (HeyGen): escrever `CONTINUAR.md` na pasta do vídeo e registrar no vigia `continua`.
 
+### Pelo bot
+
+`/rttx <tema ou fala>` no [inemaccbot](https://github.com/inematds/inemaccbot) faz os passos 2 a 10 sem parar: 🤖 uma sessão escreve a ficha (`prompts/bot-ficha.md`) e ⚙️ o timer `rttx-producao` leva até a fila (`producao/producao.py`). O comando já vale como autorização. Reprovado pelo revisor, para.
+
+```bash
+cp producao/systemd/rttx-producao.* ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now rttx-producao.timer
+python3 producao/producao.py --status
+python3 tests/teste_producao.py      # 5 testes, sem HeyGen e sem publicar
+```
+
 ## Peças
 
 | Arquivo | Para quê |
@@ -96,18 +106,6 @@ git clone https://github.com/inematds/rttx.git && cd rttx
 ./rttx.py novo teste       # cria videos/teste
 ./rttx.py checar teste     # a fala em branco é recusada: preencha fala.txt e ficha.yaml
 ```
-
-## Peças
-
-| Arquivo | Para quê |
-|---|---|
-| `rttx.py` | o comando |
-| `montar.py` | a montagem: medidas, abertura, legenda |
-| `capas.py` | os pedidos de imagem: abertura (5 estilos) e cenas |
-| `PADRAO.md` | as regras e a tabela de ajustes |
-| `modelo/` | ficha e fala em branco |
-| `skill/` | a skill `/rttx` |
-| `videos/` | um por pasta; fica só nesta máquina |
 
 ## Medido
 

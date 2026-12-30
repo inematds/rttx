@@ -1,5 +1,10 @@
 # Mudanças
 
+## v0.4.0 — 30/12/2026
+- `/rttx` no inemaccbot (`RTX#`): ficha pelo bot e produção sozinha até a fila do canal. O comando vale como autorização, como no `/r7ex`.
+- `producao/`: envio único do avatar, espera sem travar, volta quando o estúdio está sem cota, para se o revisor reprova.
+- `avatar-enviar` e `avatar-conferir`: as duas metades do `avatar`.
+
 ## v0.3.0 — 30/12/2026
 - Projeto público: guia em 3 idiomas, README em 3 idiomas, playbook e licença.
 - Nome falado por extenso ("erre tê tê xis") aparece como RTTX na legenda; idem X4V.

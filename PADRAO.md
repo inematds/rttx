@@ -47,7 +47,9 @@ Montserrat Black 86, maiúsculas, branca com contorno preto, palavra falada em v
 
 ## 6. Publicação
 
-- Só com o sim do Nei, escrito em `PUBLICAR.txt`. Sempre pela fila do x3; nada fura a fila.
+- Só com o sim do Nei, escrito em `PUBLICAR.txt`. **O `/rttx` no bot já é o sim** (Nei, 30/12/2026: "publica direto como o /r7ex").
+- Vídeos do mesmo assunto vão para canais diferentes (Nei, 30/12/2026).
+- Sempre pela fila do x3; nada fura a fila.
 - Título próprio em cada vídeo, mesmo quando a fala é parecida. Evitar dois vídeos do mesmo assunto no mesmo dia.
 - O revisor é outro motor (quem escreveu não revisa) e só aponta português, grafia, texto cobrindo rosto e fato falso.
 
