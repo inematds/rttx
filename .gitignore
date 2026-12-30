@@ -1,0 +1,7 @@
+# conteúdo dos vídeos (avatar do Nei, elenco, fala, entrega) e handoffs ficam só na máquina
+videos/
+handoffs/
+CONTINUAR*
+ia-execucoes.jsonl
+__pycache__/
+*.log

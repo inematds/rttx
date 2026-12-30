@@ -1,0 +1,29 @@
+tema: nome-curto
+abertura:                      # a thumb do primeiro quadro: um gancho só, desenhado dentro da imagem
+  gancho: ISTO É UM ASSALTO    # MAIÚSCULO, até 5 palavras e 24 letras
+  estilo: tarja                # manchete | poster-filme | numero-gigante | tarja | letreiro (não repita o do vídeo anterior)
+  cena: "Um assunto só, enorme, perto da câmera, com emoção extrema. Diga lugar, luz e o que a pessoa sente."
+  ref: [tentou-1]              # pessoa do elenco (wifi/figuras-humanas/elenco-agnes); tire se não houver pessoa
+  # ate: "trecho da fala"      # opcional: a capa sai quando ele fala isto; sem a linha, sai na pausa entre 3 e 5,5 s
+titulo:                        # fica no topo depois da abertura: apoio, palavra forte, explicação
+- [VOCÊ JÁ FOI, 80, branco]
+- ["ASSALTADO?", 150, amarelo]
+- ["BILL GATES AVISOU: 2 ANOS DE DOR", 58, branco]
+cenas:                         # `de` = começo do trecho, igual à fala e que aparece uma vez só; no máximo 26 palavras por cena
+- {de: "", img: cena1, cena: "Quadro de filme: lugar real, gente flagrada, terço de baixo escuro.", ref: [curioso-1]}
+- {de: "trecho da fala", img: cena2, cena: "…"}
+manchetes:                     # toda cena tem a sua; uma linha quando a de cima cobriria o rosto
+- {de: "", ate: "trecho da fala", linhas: [[2 ANOS DE DOR, 150, amarelo]]}
+- {de: "trecho da fala", ate: null, linhas: [[QUEM SE MEXE, 80, branco], [SURFA 20 ANOS, 150, amarelo]]}
+publicar:
+  canal: lives1
+  titulo: "Título próprio, nunca igual ao de outro vídeo #shorts"
+  tags: "inteligência artificial,INEMA,Nei Maldaner"
+  descricao: |
+    Duas ou três frases do assunto.
+
+    O caminho está de graça no inema.club, direto na internet.
+
+    Fonte: quem disse, onde e quando, e o que é leitura do Nei.
+
+    #inteligenciaartificial #inemaclub
