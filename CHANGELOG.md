@@ -1,5 +1,9 @@
 # Mudanças
 
+## v0.3.0 — 30/12/2026
+- Projeto público: guia em 3 idiomas, README em 3 idiomas, playbook e licença.
+- Nome falado por extenso ("erre tê tê xis") aparece como RTTX na legenda; idem X4V.
+
 ## v0.2.0 — 30/12/2026
 - Fio branco de 22 px entre o Nei e a cena.
 - Cena inteira logo abaixo do fio (antes ampliada até o pé): o rosto fica acima da manchete; manchetes de duas linhas sobre rosto viraram uma.

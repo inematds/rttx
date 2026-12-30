@@ -127,6 +127,10 @@ class Montagem:
         while k < len(tx):
             if norma(tx[k]) == 'inema' and k + 2 < len(tx) and norma(tx[k + 1]) == 'ponto':
                 pal.append(('INEMA.CLUB', tm[k][0], tm[k + 2][1], True)); k += 3
+            elif [norma(x) for x in tx[k:k + 3]] == ['xis', 'quatro', 'vê']:      # nome falado por extenso, escrito como sigla
+                pal.append(('X4V' + re.sub(r'\w', '', tx[k + 2]), tm[k][0], tm[k + 2][1], bool(re.search(r'[.!?,:]"?$', tx[k + 2])))); k += 3
+            elif [norma(x) for x in tx[k:k + 4]] == ['erre', 'tê', 'tê', 'xis']:
+                pal.append(('RTTX' + re.sub(r'\w', '', tx[k + 3]), tm[k][0], tm[k + 3][1], bool(re.search(r'[.!?,:]"?$', tx[k + 3])))); k += 4
             else: pal.append((tx[k], *tm[k], bool(re.search(r'[.!?,:]"?$', tx[k])))); k += 1
         ts = lambda t: f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
         lim = lambda s: s if s == 'INEMA.CLUB' else re.sub(r'[.,:"]+$|^"', '', s).upper()
