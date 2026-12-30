@@ -27,6 +27,7 @@ Regra de design que vale para outros motores mora no kit `~/projetos/inema-desig
 - Manda o `voz-nei.md`: novidade, choque, de que lado ele está, por quê, faça, cutucada. "Você", nunca "tu".
 - Sem ressalva na fala e sem ficha de fonte (D52). Fonte e "é leitura do Nei" vão na descrição.
 - Número por extenso e redondo: "dois, três anos".
+- Sigla com letra e número vai por extenso na fala ("xis quatro vê") e a legenda escreve a sigla ("X4V"): a troca fica em `montar.py`, `_legenda`.
 - "iria" no lugar do verbo "ia": a voz do estúdio lê "inteligência artificial".
 - "inema ponto club" perto do fim; a última coisa é a cutucada.
 - Nunca inventar opinião, número nem história do Nei.
