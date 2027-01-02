@@ -131,8 +131,8 @@ def avatar_enviar(nome):
     shutil.copy(p / 'fala.txt', av / 'fala-enviada.txt')
     with open(log, 'w') as lg: sp.run(['node', 'engine/heygen-studio.mjs', '--titulo', f'RTTX-{p.name}', '--fala-arquivo', str(av / 'fala-enviada.txt'), '--perfil', str(H / '.cache/inemaccbot/perfil-heygen'), '--template', 'TEMPLATE-AVATAR16'], cwd=PJ / 'explicavideos', env={**ENV, 'DISPLAY': ':99'}, stdout=lg, stderr=sp.STDOUT, timeout=12000)
     t = log.read_text(); m = re.search(r'create-v4/([0-9a-f]{32})', t)
-    if 'ERRO: COTA_DIARIA' in t:                       # o HeyGen recusou o Gerar: nada foi enviado, pode tentar depois
-        log.rename(av / f'envio-cota-{int(log.stat().st_mtime)}.log'); falha('COTA_DIARIA: o estúdio está sem cota; nada foi enviado')
+    if c := re.search(r'ERRO: (COTA_DIARIA|TETO_LOTE)', t):   # sem cota do HeyGen ou teto de lote: nada foi enviado, pode tentar depois
+        log.rename(av / f'envio-cota-{int(log.stat().st_mtime)}.log'); falha(f'{c[1]}: o estúdio está sem cota para este envio; nada foi enviado')
     if not m or 'ERRO:' in t: falha('o estúdio não confirmou o envio (avatar/envio.log)')
     vid.write_text(m[1])
 

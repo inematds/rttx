@@ -14,7 +14,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 ESTADO = Path(os.environ.get('RTTX_ESTADO', R / 'producao/estado.json')); CMD = os.environ.get('RTTX_CMD', str(R / 'rttx.py'))
 TETO_AVATAR_H, ESPERA_S, TENTATIVAS = 24, 1800, 3
-PASSAGEIRO = ('COTA_DIARIA', 'sem cota', 'out of memory', 'Cannot allocate', 'gpu ocupada', 'tempo esgotado')
+PASSAGEIRO = ('COTA_DIARIA', 'TETO_LOTE', 'sem cota', 'out of memory', 'Cannot allocate', 'gpu ocupada', 'tempo esgotado')
 agora = lambda: datetime.now().strftime('%Y-%m-%d %H:%M')
 
 
